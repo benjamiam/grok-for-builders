@@ -1,6 +1,6 @@
 # Grok for Builders
 
-Benjamin Blackmon is an EMT and EMS field training officer in the Dallas area, and a self-taught software builder. He works in Cursor, and now in Grok Build, on tools he actually runs: weather dashboards on a Raspberry Pi, and a trading bot he keeps in paper while he tests ideas.
+benjamiam is an EMT and EMS field training officer in the Dallas area, and a self-taught software builder. He works in Cursor, and now in Grok Build, on tools he actually runs: weather dashboards on a Raspberry Pi, and a trading bot he keeps in paper while he tests ideas.
 
 > I work 100 to 120 hours a week. Grok is what makes it possible for me to take an idea and actually see it through.
 
@@ -25,11 +25,11 @@ Numbers were measured on 7 December 2026.
 - All 124 pull requests across Rain-Watch, Weather Scanner, and the trading bot were opened from a `cursor/` branch, and each body carries a Cursor agent marker.
 - 1,203 of 1,901 commits include a `Co-authored-by` trailer. Most of those name a Claude model. Fifteen commits on the trading bot name Cursor directly. Temp Logger has no `cursor/` branches, but 12 of its 22 commits carry a Claude co-author trailer. Nest Runtime has neither agent branches nor co-author trailers.
 
-**One Grok Bot per app.** Benjamin now runs a separate Grok Bot for Rain-Watch, for Weather Scanner, and for the Kalshi 15-minute bot. Each bot launches Grok Build cloud agents to make code changes. The same bot deploys that app to a Raspberry Pi and restarts the service there. Temp Logger is the earlier job: it still runs on a Pi on a timer, and it is not part of this per-app bot setup.
+**One Grok Bot per app.** benjamiam now runs a separate Grok Bot for Rain-Watch, for Weather Scanner, and for the Kalshi 15-minute bot. Each bot launches Grok Build cloud agents to make code changes. The same bot deploys that app to a Raspberry Pi and restarts the service there. Temp Logger is the earlier job: it still runs on a Pi on a timer, and it is not part of this per-app bot setup.
 
 ```mermaid
 flowchart LR
-  A[Benjamin] --> B[Per-app Grok Bot]
+  A[benjamiam] --> B[Per-app Grok Bot]
   B --> C[Grok Build cloud agent]
   C --> D[GitHub]
   D --> E[Raspberry Pi]
