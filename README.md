@@ -1,6 +1,6 @@
 # Grok for Builders
 
-Benjamin Blackmon is a paramedic and EMS field training officer in the Dallas area, and a self-taught software builder. He works in Cursor, and now in Grok Build, on tools he actually runs: weather dashboards on a Raspberry Pi, and a trading bot he keeps in paper while he tests ideas.
+Benjamin Blackmon is an EMT and EMS field training officer in the Dallas area, and a self-taught software builder. He works in Cursor, and now in Grok Build, on tools he actually runs: weather dashboards on a Raspberry Pi, and a trading bot he keeps in paper while he tests ideas.
 
 > I work 100 to 120 hours a week. Grok is what makes it possible for me to take an idea and actually see it through.
 
