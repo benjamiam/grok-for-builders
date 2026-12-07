@@ -7,15 +7,15 @@ Benjamin Blackmon is a field training officer and EMT with City Ambulance in the
 - GitHub: [benjamiam](https://github.com/benjamiam)
 - X: [@ibbenjamiam](https://x.com/ibbenjamiam)
 
-This page is a public overview for reviewers of xAI's [Grok for Builders](https://grok.com/builders) program. The four products below are private. Their source is not in this repository. What is here is what they do, how far along they are, and pictures of the interfaces.
+This page is a public overview for reviewers of xAI's [Grok for Builders](https://grok.com/builders) program. The five products below are private. Their source is not in this repository. What is here is what they do, how far along they are, and pictures of the interfaces.
 
 Numbers were measured on 7 December 2026.
 
 ## How the work gets done
 
-**Changelogs.** Rain-Watch keeps a Keep a Changelog file, and the dashboard renders it. Twenty-four releases landed between 9 November and 4 December 2026. Weather Scanner keeps `CHANGELOG.json` and shows the recent entries in What's New. One hundred nine entries, currently 1.5.61. Temp Logger and the trading bot are not version-tagged. Their history is the commit log, and for the bot a large planning directory that is not part of the line counts in the table below.
+**Changelogs.** Rain-Watch keeps a Keep a Changelog file, and the dashboard renders it. Twenty-four releases landed between 9 November and 4 December 2026. Weather Scanner keeps `CHANGELOG.json` and shows the recent entries in What's New. One hundred nine entries, currently 1.5.61. Temp Logger, Nest Runtime, and the trading bot are not version-tagged. Their history is the commit log, and for the bot a large planning directory that is not part of the line counts in the table below.
 
-**Tests.** Temp Logger's offline script does not touch the network (182 checks, all passing on 7 December 2026). Rain-Watch has 85 unittest methods. Weather Scanner has 381 test functions, written to run without the network. The trading bot has 1,896 Go tests and 2,039 Python tests, which is why test code outnumbers production code on that repository.
+**Tests.** Temp Logger's offline script does not touch the network (182 checks, all passing on 7 December 2026). Rain-Watch has 85 unittest methods. Weather Scanner has 381 test functions, written to run without the network. The trading bot has 1,896 Go tests and 2,039 Python tests, which is why test code outnumbers production code on that repository. Nest Runtime has no test suite.
 
 **Cadence.** Weather Scanner has been in small releases since late June 2026. Rain-Watch's tagged history is a burst: 24 releases in under four weeks. The trading bot's main branch has been still since 9 November 2026, while draft agent branches have continued.
 
@@ -23,7 +23,7 @@ Numbers were measured on 7 December 2026.
 
 - 127 branches are named `cursor/…` (115 of them on Weather Scanner).
 - All 124 pull requests across Rain-Watch, Weather Scanner, and the trading bot were opened from a `cursor/` branch, and each body carries a Cursor agent marker.
-- 1,203 of 1,888 commits include a `Co-authored-by` trailer. Most of those name a Claude model. Fifteen commits on the trading bot name Cursor directly. Temp Logger has no `cursor/` branches, but 12 of its 22 commits carry a Claude co-author trailer.
+- 1,203 of 1,901 commits include a `Co-authored-by` trailer. Most of those name a Claude model. Fifteen commits on the trading bot name Cursor directly. Temp Logger has no `cursor/` branches, but 12 of its 22 commits carry a Claude co-author trailer. Nest Runtime has neither agent branches nor co-author trailers.
 
 **One Grok Bot per app.** Benjamin now runs a separate Grok Bot for Rain-Watch, for Weather Scanner, and for the Kalshi 15-minute bot. Each bot launches Grok Build cloud agents to make code changes. The same bot deploys that app to a Raspberry Pi and restarts the service there. Temp Logger is the earlier job: it still runs on a Pi on a timer, and it is not part of this per-app bot setup.
 
@@ -38,23 +38,23 @@ flowchart LR
 
 Rain-Watch, Weather Scanner, and the Kalshi 15-minute bot each have their own bot on that path.
 
-## All four products
+## All five products
 
-| | Temp Logger | Rain-Watch | Weather Scanner | Kalshi 15-minute bot | Total |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Commits on main | 21 | 174 | 404 | 1,206 | 1,805 |
-| Commits, all branches | 22 | 175 | 474 | 1,217 | 1,888 |
-| First commit | 2026-06-27 | 2026-07-08 | 2026-06-27 | 2026-09-12 | 2026-06-27 |
-| Latest commit on main | 2026-09-04 | 2026-12-04 | 2026-12-05 | 2026-11-09 | — |
-| Latest commit, any branch | 2026-10-23 | 2026-12-04 | 2026-12-06 | 2026-12-04 | 2026-12-06 |
-| Tracked files | 37 | 72 | 110 | 1,019 | 1,238 |
-| Production code lines | 3,282 | 10,449 | 21,555 | 49,548 | 84,834 |
-| Test code lines | 582 | 1,914 | 6,061 | 79,175 | 87,732 |
-| Tests | 182 checks | 85 | 381 | 3,935 | — |
-| Version | none | 1.1.23 | 1.5.61 | none | — |
-| Changelog entries | — | 24 | 109 | — | — |
-| Pull requests | 0 | 2 | 113 | 9 | 124 |
-| `cursor/` branches | 0 | 3 | 115 | 9 | 127 |
+| | Temp Logger | Rain-Watch | Weather Scanner | Kalshi 15-minute bot | Nest Runtime | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Commits on main | 21 | 174 | 404 | 1,206 | 13 | 1,818 |
+| Commits, all branches | 22 | 175 | 474 | 1,217 | 13 | 1,901 |
+| First commit | 2026-06-27 | 2026-07-08 | 2026-06-27 | 2026-09-12 | 2026-06-29 | 2026-06-27 |
+| Latest commit on main | 2026-09-04 | 2026-12-04 | 2026-12-05 | 2026-11-09 | 2026-07-25 | — |
+| Latest commit, any branch | 2026-10-23 | 2026-12-04 | 2026-12-06 | 2026-12-04 | 2026-07-25 | 2026-12-06 |
+| Tracked files | 37 | 72 | 110 | 1,019 | 24 | 1,262 |
+| Production code lines | 3,282 | 10,449 | 21,555 | 49,548 | 1,792 | 86,626 |
+| Test code lines | 582 | 1,914 | 6,061 | 79,175 | 0 | 87,732 |
+| Tests | 182 checks | 85 | 381 | 3,935 | 0 | — |
+| Version | none | 1.1.23 | 1.5.61 | none | none | — |
+| Changelog entries | — | 24 | 109 | — | — | — |
+| Pull requests | 0 | 2 | 113 | 9 | 0 | 124 |
+| `cursor/` branches | 0 | 3 | 115 | 9 | 0 | 127 |
 
 Production and test lines are `cloc` code lines. Comments, blank lines, markdown, planning notes, screenshots, and data files are not in those counts. The Kalshi repository's 1,019 tracked files include 612 planning notes, which are excluded from the line counts. Details are at the bottom.
 
@@ -149,7 +149,7 @@ A temperature scanner for a fixed set of U.S. stations. It blends National Weath
 
 **Stack.** Python. The dashboard markup is generated by the same program. Optional vendor keys are not required: without them the process keeps the free sources and skips the market signals. These pictures were rendered from six synthetic stations (Dallas–Fort Worth, Chicago O'Hare, Miami, Denver, Seattle, and Central Park). They are not a live scan. The bias strip along the bottom is the page's built-in sample ticker.
 
-**Status.** Private and the most active of the four. Version 1.5.61, dated 5 December 2026, with 109 changelog entries. Main has 404 commits, from 27 June 2026, and the newest commit on any branch is 6 December 2026. 113 pull requests, every one opened from a `cursor/` branch by a Cursor agent: 111 merged, one still open, one closed without merging. 115 `cursor/` branches are still on the remote. The private repository name is `weather_scanner`.
+**Status.** Private and the most active of the five. Version 1.5.61, dated 5 December 2026, with 109 changelog entries. Main has 404 commits, from 27 June 2026, and the newest commit on any branch is 6 December 2026. 113 pull requests, every one opened from a `cursor/` branch by a Cursor agent: 111 merged, one still open, one closed without merging. 115 `cursor/` branches are still on the remote. The private repository name is `weather_scanner`.
 
 **Code.** 21,555 production lines and 6,061 test lines, all Python. 381 test functions in 45 files. 110 tracked files, 20 of them planning notes excluded from the line count.
 
@@ -209,6 +209,42 @@ The dashboard fixture is wide, so the phone shot is the same page at 390×844. T
 <td>Terminal UI</td>
 <td><img src="screenshots/kalshi15-bot/tui-desktop.png" alt="Kalshi bot paper-trading terminal, wide fixture" width="440"></td>
 <td><img src="screenshots/kalshi15-bot/tui-narrow-mobile.png" alt="Kalshi bot paper-trading terminal, narrow fixture" width="170"></td>
+</tr>
+</table>
+
+## Nest Runtime
+
+A home dashboard that lines up heating and cooling runtime with the outdoor weather, one zone at a time. It is built for a house with two independent gas furnaces and air conditioners. From that record it estimates how fast each zone loses heat, the outdoor temperature where the equipment breaks even, and whether a change is a sudden fault or a slow drift. Runtime becomes a season cost and a short forecast.
+
+**Features**
+
+- A card per zone: heat-loss rate, balance point, season cost, how tightly the fit holds, and short-cycling.
+- An energy signature, daily runtime against outdoor temperature. The slope is the heat-loss rate. Where the line crosses zero is the balance point.
+- A control chart of weather-normalized residuals, so a step change separates from gradual drift.
+- Monthly cost, and a 7-day forecast of runtime and spend.
+- A synthetic season, so the page runs with no thermostat account. A separate logger can later write live status and hourly weather into the same tables.
+
+**Stack.** Python standard library, SQLite, and a small HTML dashboard. Charts load in the browser. No third-party Python packages.
+
+**Status.** Private. The repository is `nest_runtime`. Main has 13 commits, from 29 June 2026 through 25 July 2026, and that is the only branch. No pull requests, no release tags, and no test suite. The pictures are the synthetic season, not a live thermostat. A footer line that named a weather station was left off these shots.
+
+**Code.** 1,792 production lines (Python 1,212, JavaScript 390, CSS 110, HTML 73, shell 7) across 24 tracked files.
+
+### Nest Runtime pictures
+
+One dark dashboard. The top is the zone summary. Below it, the signature, the residual chart, monthly cost, and the 7-day forecast.
+
+<table>
+<tr><th></th><th>Desktop, 1440×900</th><th>Phone, 390×844</th></tr>
+<tr>
+<td>Zone summary</td>
+<td><img src="screenshots/nest-runtime/dashboard-desktop.png" alt="Nest Runtime zone summary on a desktop, synthetic season" width="440"></td>
+<td><img src="screenshots/nest-runtime/dashboard-mobile.png" alt="Nest Runtime zone summary on a phone, synthetic season" width="170"></td>
+</tr>
+<tr>
+<td>Charts</td>
+<td><img src="screenshots/nest-runtime/charts-desktop.png" alt="Nest Runtime energy signature and cost charts on a desktop" width="440"></td>
+<td><img src="screenshots/nest-runtime/charts-mobile.png" alt="Nest Runtime energy signature and cost charts on a phone" width="170"></td>
 </tr>
 </table>
 
