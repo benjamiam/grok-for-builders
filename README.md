@@ -9,6 +9,33 @@ This page is a public overview for reviewers of xAI's [Grok for Builders](https:
 
 Numbers were measured on 7 December 2026.
 
+## How the work gets done
+
+**Changelogs.** Rain-Watch keeps a Keep a Changelog file, and the dashboard renders it. Twenty-four releases landed between 9 November and 4 December 2026. Weather Scanner keeps `CHANGELOG.json` and shows the recent entries in What's New. One hundred nine entries, currently 1.5.61. Temp Logger and the trading bot are not version-tagged. Their history is the commit log, and for the bot a large planning directory that is not part of the line counts in the table below.
+
+**Tests.** Temp Logger's offline script does not touch the network (182 checks, all passing on 7 December 2026). Rain-Watch has 85 unittest methods. Weather Scanner has 381 test functions, written to run without the network. The trading bot has 1,896 Go tests and 2,039 Python tests, which is why test code outnumbers production code on that repository.
+
+**Cadence.** Weather Scanner has been in small releases since late June 2026. Rain-Watch's tagged history is a burst: 24 releases in under four weeks. The trading bot's main branch has been still since 9 November 2026, while draft agent branches have continued.
+
+**Cursor and Grok Build.** The recent history is mostly agent work.
+
+- 127 branches are named `cursor/…` (115 of them on Weather Scanner).
+- All 124 pull requests across Rain-Watch, Weather Scanner, and the trading bot were opened from a `cursor/` branch, and each body carries a Cursor agent marker.
+- 1,203 of 1,888 commits include a `Co-authored-by` trailer. Most of those name a Claude model. Fifteen commits on the trading bot name Cursor directly. Temp Logger has no `cursor/` branches, but 12 of its 22 commits carry a Claude co-author trailer.
+
+**One Grok Bot per app.** Benjamin now runs a separate Grok Bot for Rain-Watch, for Weather Scanner, and for the Kalshi 15-minute bot. Each bot launches Grok Build cloud agents to make code changes. The same bot deploys that app to a Raspberry Pi and restarts the service there. Temp Logger is the earlier job: it still runs on a Pi on a timer, and it is not part of this per-app bot setup.
+
+```mermaid
+flowchart LR
+  A[Benjamin] --> B[Per-app Grok Bot]
+  B --> C[Grok Build cloud agent]
+  C --> D[GitHub]
+  D --> E[Raspberry Pi]
+  E --> F[Service restart]
+```
+
+Rain-Watch, Weather Scanner, and the Kalshi 15-minute bot each have their own bot on that path.
+
 ## All four products
 
 | | Temp Logger | Rain-Watch | Weather Scanner | Kalshi 15-minute bot | Total |
@@ -31,18 +58,20 @@ Production and test lines are `cloc` code lines. Comments, blank lines, markdown
 
 ## Temp Logger
 
-A headless logger for Kalshi's daily high and low temperature markets. Each day it asks, for each city, how early the market settled on the temperature that actually resolved, how good the National Weather Service forecast was, and whether that station tends to run warm or cold. In the morning it ranks cities from most stable to least.
+A station-by-station record of the daily high and the daily low for the cities it watches. The point is the sensor and the place: catch a weather station that is malfunctioning, and see the microclimate at that station, including whether it runs warm or cold and how the day usually rises and falls there. That history is written for Weather Scanner, which uses it in its own forecast.
 
 **Features**
 
-- Discovers the cities Kalshi lists and maps each one to the settlement weather station, instead of a hardcoded city list.
-- Stores the full price ladder (bid, ask, volume, open interest), the market's implied temperature, and the NWS forecast and observation.
-- Treats Kalshi's settled market as the answer, and uses the NWS climate report only as a cross-check.
-- Scores the last 14 days and emails a ranked digest. Stakes are paper, and they stay paper until a city has a long enough record.
-- A terminal view and a small local web dashboard, both read-only.
+- Follows each tracked city at its own station and logs the high and the low next to the National Weather Service forecast and the observation from that sensor.
+- Keeps a running warm or cold bias for the station, and checks the sensor when a reading does not fit the recent record.
+- Tracks the shape of the local day, including the climb after noon and the overnight cool-down, so a microclimate shows up as a trend.
+- Passes that station record through to Weather Scanner's forecasting model.
+- A terminal view, a local web dashboard, and a morning summary ranked by how steady each station has been.
 - A timer on a Raspberry Pi. A missed run is picked up on the next tick.
 
-**Stack.** Python, SQLite, a stdlib web server, and a systemd timer. Market data is read-only. No trading key is required.
+A market quote can be stored beside the observation when one is on hand. The log itself is the station's temperature trend.
+
+**Stack.** Python, SQLite, a stdlib web server, and a systemd timer.
 
 **Status.** Private and in service as a scheduled job. Main last moved on 4 September 2026 (21 commits, from 27 June 2026). One other branch was touched on 23 October 2026. There are no release tags and no pull requests. The offline suite is one script with 182 checks; that suite passed when these notes were prepared. The pictures below use a small synthetic database (New York, Dallas–Fort Worth, and Miami), not a live scan.
 
@@ -105,7 +134,7 @@ Skyclock in these shots is the Sunset Fire phase, because the browser clock was 
 
 ## Weather Scanner
 
-A temperature scanner for a fixed set of U.S. stations. It blends National Weather Service observations and forecasts with Open-Meteo models, and can optionally add Wethr, Tomorrow.io, and Kalshi bracket prices. A phone-friendly dashboard shows today's high and the overnight low, and a separate view of tomorrow.
+A temperature scanner for a fixed set of U.S. stations. It blends National Weather Service observations and forecasts with Open-Meteo models, and it reads Temp Logger's per-station history into that forecast. It can optionally add Wethr, Tomorrow.io, and Kalshi bracket prices. A phone-friendly dashboard shows today's high and the overnight low, and a separate view of tomorrow.
 
 **Features**
 
@@ -180,33 +209,6 @@ The dashboard fixture is wide, so the phone shot is the same page at 390×844. T
 <td><img src="screenshots/kalshi15-bot/tui-narrow-mobile.png" alt="Kalshi bot paper-trading terminal, narrow fixture" width="170"></td>
 </tr>
 </table>
-
-## How the work gets done
-
-**Changelogs.** Rain-Watch keeps a Keep a Changelog file, and the dashboard renders it. Twenty-four releases landed between 9 November and 4 December 2026. Weather Scanner keeps `CHANGELOG.json` and shows the recent entries in What's New. One hundred nine entries, currently 1.5.61. Temp Logger and the trading bot are not version-tagged. Their history is the commit log, and for the bot a large planning directory that is not part of the line counts above.
-
-**Tests.** Temp Logger's offline script does not touch the network (182 checks, all passing on 7 December 2026). Rain-Watch has 85 unittest methods. Weather Scanner has 381 test functions, written to run without the network. The trading bot has 1,896 Go tests and 2,039 Python tests, which is why test code outnumbers production code on that repository.
-
-**Cadence.** Weather Scanner has been in small releases since late June 2026. Rain-Watch's tagged history is a burst: 24 releases in under four weeks. The trading bot's main branch has been still since 9 November 2026, while draft agent branches have continued.
-
-**Cursor and Grok Build.** The recent history is mostly agent work.
-
-- 127 branches are named `cursor/…` (115 of them on Weather Scanner).
-- All 124 pull requests across Rain-Watch, Weather Scanner, and the trading bot were opened from a `cursor/` branch, and each body carries a Cursor agent marker.
-- 1,203 of 1,888 commits include a `Co-authored-by` trailer. Most of those name a Claude model. Fifteen commits on the trading bot name Cursor directly. Temp Logger has no `cursor/` branches, but 12 of its 22 commits carry a Claude co-author trailer.
-
-**One Grok Bot per app.** Benjamin now runs a separate Grok Bot for Rain-Watch, for Weather Scanner, and for the Kalshi 15-minute bot. Each bot launches Grok Build cloud agents to make code changes. The same bot deploys that app to a Raspberry Pi and restarts the service there. Temp Logger is the earlier job: it still runs on a Pi on a timer, and it is not part of this per-app bot setup.
-
-```mermaid
-flowchart LR
-  A[Benjamin] --> B[Per-app Grok Bot]
-  B --> C[Grok Build cloud agent]
-  C --> D[GitHub]
-  D --> E[Raspberry Pi]
-  E --> F[Service restart]
-```
-
-Rain-Watch, Weather Scanner, and the Kalshi 15-minute bot each have their own bot on that path.
 
 ## How the numbers were counted
 
