@@ -2,7 +2,7 @@
 
 Benjamin Blackmon is a field training officer and EMT with City Ambulance in the Dallas area, and a self-taught software builder. He works in Cursor, and now in Grok Build, on tools he actually runs: weather dashboards on a Raspberry Pi, and a trading bot he keeps in paper while he tests ideas.
 
-> I work 100 to 120 hours a week. That's 24-hour EMS shifts, plus pickup shifts on top. Grok is what makes it possible for me to take an idea and actually see it through.
+> I work 100 to 120 hours a week. Grok is what makes it possible for me to take an idea and actually see it through.
 
 - GitHub: [benjamiam](https://github.com/benjamiam)
 - X: [@ibbenjamiam](https://x.com/ibbenjamiam)
