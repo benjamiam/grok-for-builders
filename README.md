@@ -1,1 +1,219 @@
-# grok-for-builders
+# Grok for Builders
+
+Benjamin Blackmon is a field training officer and EMT with City Ambulance in the Dallas area, and a self-taught software builder. He works in Cursor, and now in Grok Build, on tools he actually runs: weather dashboards on a Raspberry Pi, and a trading bot he keeps in paper while he tests ideas.
+
+- GitHub: [benjamiam](https://github.com/benjamiam)
+- X: [@ibbenjamiam](https://x.com/ibbenjamiam)
+
+This page is a public overview for reviewers of xAI's [Grok for Builders](https://grok.com/builders) program. The four products below are private. Their source is not in this repository. What is here is what they do, how far along they are, and pictures of the interfaces.
+
+Numbers were measured on 7 December 2026.
+
+## All four products
+
+| | Temp Logger | Rain-Watch | Weather Scanner | Kalshi 15-minute bot | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Commits on main | 21 | 174 | 404 | 1,206 | 1,805 |
+| Commits, all branches | 22 | 175 | 474 | 1,217 | 1,888 |
+| First commit | 2026-06-27 | 2026-07-08 | 2026-06-27 | 2026-09-12 | 2026-06-27 |
+| Latest commit on main | 2026-09-04 | 2026-12-04 | 2026-12-05 | 2026-11-09 | — |
+| Latest commit, any branch | 2026-10-23 | 2026-12-04 | 2026-12-06 | 2026-12-04 | 2026-12-06 |
+| Tracked files | 37 | 72 | 110 | 1,019 | 1,238 |
+| Production code lines | 3,282 | 10,449 | 21,555 | 49,548 | 84,834 |
+| Test code lines | 582 | 1,914 | 6,061 | 79,175 | 87,732 |
+| Tests | 182 checks | 85 | 381 | 3,935 | — |
+| Version | none | 1.1.23 | 1.5.61 | none | — |
+| Changelog entries | — | 24 | 109 | — | — |
+| Pull requests | 0 | 2 | 113 | 9 | 124 |
+| `cursor/` branches | 0 | 3 | 115 | 9 | 127 |
+
+Production and test lines are `cloc` code lines. Comments, blank lines, markdown, planning notes, screenshots, and data files are not in those counts. The Kalshi repository's 1,019 tracked files include 612 planning notes, which are excluded from the line counts. Details are at the bottom.
+
+## Temp Logger
+
+A headless logger for Kalshi's daily high and low temperature markets. Each day it asks, for each city, how early the market settled on the temperature that actually resolved, how good the National Weather Service forecast was, and whether that station tends to run warm or cold. In the morning it ranks cities from most stable to least.
+
+**Features**
+
+- Discovers the cities Kalshi lists and maps each one to the settlement weather station, instead of a hardcoded city list.
+- Stores the full price ladder (bid, ask, volume, open interest), the market's implied temperature, and the NWS forecast and observation.
+- Treats Kalshi's settled market as the answer, and uses the NWS climate report only as a cross-check.
+- Scores the last 14 days and emails a ranked digest. Stakes are paper, and they stay paper until a city has a long enough record.
+- A terminal view and a small local web dashboard, both read-only.
+- A timer on a Raspberry Pi. A missed run is picked up on the next tick.
+
+**Stack.** Python, SQLite, a stdlib web server, and a systemd timer. Market data is read-only. No trading key is required.
+
+**Status.** Private and in service as a scheduled job. Main last moved on 4 September 2026 (21 commits, from 27 June 2026). One other branch was touched on 23 October 2026. There are no release tags and no pull requests. The offline suite is one script with 182 checks; that suite passed when these notes were prepared. The pictures below use a small synthetic database (New York, Dallas–Fort Worth, and Miami), not a live scan.
+
+**Code.** 3,282 production lines (Python 3,210, shell 72) and 582 test lines, across 37 tracked files.
+
+### Temp Logger pictures
+
+The web UI has a single dark theme. The terminal view is the same sample database.
+
+<table>
+<tr><th></th><th>Desktop, 1440×900</th><th>Phone, 390×844</th></tr>
+<tr>
+<td>Web dashboard</td>
+<td><img src="screenshots/templogger/web-desktop.png" alt="Temp Logger web dashboard on a desktop" width="440"></td>
+<td><img src="screenshots/templogger/web-mobile.png" alt="Temp Logger web dashboard on a phone" width="170"></td>
+</tr>
+<tr>
+<td>Terminal dashboard</td>
+<td><img src="screenshots/templogger/cli-desktop.png" alt="Temp Logger terminal dashboard" width="440"></td>
+<td><img src="screenshots/templogger/cli-mobile.png" alt="Temp Logger terminal dashboard on a narrow screen" width="170"></td>
+</tr>
+</table>
+
+## Rain-Watch
+
+A live dashboard for a fixed roster of 39 NWS/ASOS stations. Each station gets a 50-mile scan of NOAA MRMS radar, refreshed about every two minutes, and the list is sorted with the most rain first. The point is to see rain developing at the station a Kalshi daily or weekend rain market settles on.
+
+**Features**
+
+- Cards, a map, a table, a full-screen cycle, and a station detail.
+- Status, a rain score, today's gauge rain, the 24-hour chance, and an arrival time when a cell is approaching.
+- Hide stations that have already rained today, and keep a station visible when rain is still expected tomorrow.
+- Eleven themes. Skyclock follows the viewer's local time through the evening and the night. Akane is a fixed madder-root gradient.
+- What's New is read from the changelog. The running version is a `VERSION` file.
+
+**Stack.** Python, FastAPI, and a no-build front end (HTML, CSS, and JavaScript). It is meant to run on a Raspberry Pi. `demo` mode never calls the radar feed and is what these pictures use. The LIVE badge in the screenshots is that demo feed.
+
+**Status.** Private and active. Version 1.1.23, dated 4 December 2026. The changelog records 24 releases from 1.1.0 (9 November 2026) through 1.1.23. Main has 174 commits, from 8 July 2026. Two pull requests, both opened from `cursor/` branches by a Cursor agent: one merged, one still open. Three `cursor/` branches are still on the remote.
+
+**Code.** 10,449 production lines (Python 5,389, JavaScript 3,740, CSS 1,184, HTML 104, shell 32) and 1,914 test lines. 85 unittest methods in 9 files. 72 tracked files.
+
+### Rain-Watch themes
+
+Skyclock in these shots is the Sunset Fire phase, because the browser clock was US Central evening.
+
+<table>
+<tr><th>Theme</th><th>Desktop, 1440×900</th><th>Phone, 390×844</th></tr>
+<tr><td>Radar Ops</td><td><img src="screenshots/rain-watch/radar-ops-desktop.png" alt="Rain-Watch, Radar Ops, desktop" width="440"></td><td><img src="screenshots/rain-watch/radar-ops-mobile.png" alt="Rain-Watch, Radar Ops, phone" width="170"></td></tr>
+<tr><td>Daylight</td><td><img src="screenshots/rain-watch/daylight-desktop.png" alt="Rain-Watch, Daylight, desktop" width="440"></td><td><img src="screenshots/rain-watch/daylight-mobile.png" alt="Rain-Watch, Daylight, phone" width="170"></td></tr>
+<tr><td>Dark Neon</td><td><img src="screenshots/rain-watch/dark-neon-desktop.png" alt="Rain-Watch, Dark Neon, desktop" width="440"></td><td><img src="screenshots/rain-watch/dark-neon-mobile.png" alt="Rain-Watch, Dark Neon, phone" width="170"></td></tr>
+<tr><td>Midnight Blue</td><td><img src="screenshots/rain-watch/midnight-blue-desktop.png" alt="Rain-Watch, Midnight Blue, desktop" width="440"></td><td><img src="screenshots/rain-watch/midnight-blue-mobile.png" alt="Rain-Watch, Midnight Blue, phone" width="170"></td></tr>
+<tr><td>Forest</td><td><img src="screenshots/rain-watch/forest-desktop.png" alt="Rain-Watch, Forest, desktop" width="440"></td><td><img src="screenshots/rain-watch/forest-mobile.png" alt="Rain-Watch, Forest, phone" width="170"></td></tr>
+<tr><td>Sunset</td><td><img src="screenshots/rain-watch/sunset-desktop.png" alt="Rain-Watch, Sunset, desktop" width="440"></td><td><img src="screenshots/rain-watch/sunset-mobile.png" alt="Rain-Watch, Sunset, phone" width="170"></td></tr>
+<tr><td>Slate</td><td><img src="screenshots/rain-watch/slate-desktop.png" alt="Rain-Watch, Slate, desktop" width="440"></td><td><img src="screenshots/rain-watch/slate-mobile.png" alt="Rain-Watch, Slate, phone" width="170"></td></tr>
+<tr><td>High Contrast</td><td><img src="screenshots/rain-watch/high-contrast-desktop.png" alt="Rain-Watch, High Contrast, desktop" width="440"></td><td><img src="screenshots/rain-watch/high-contrast-mobile.png" alt="Rain-Watch, High Contrast, phone" width="170"></td></tr>
+<tr><td>Christmas</td><td><img src="screenshots/rain-watch/christmas-desktop.png" alt="Rain-Watch, Christmas, desktop" width="440"></td><td><img src="screenshots/rain-watch/christmas-mobile.png" alt="Rain-Watch, Christmas, phone" width="170"></td></tr>
+<tr><td>Skyclock</td><td><img src="screenshots/rain-watch/skyclock-desktop.png" alt="Rain-Watch, Skyclock, desktop" width="440"></td><td><img src="screenshots/rain-watch/skyclock-mobile.png" alt="Rain-Watch, Skyclock, phone" width="170"></td></tr>
+<tr><td>Akane</td><td><img src="screenshots/rain-watch/akane-desktop.png" alt="Rain-Watch, Akane, desktop" width="440"></td><td><img src="screenshots/rain-watch/akane-mobile.png" alt="Rain-Watch, Akane, phone" width="170"></td></tr>
+</table>
+
+## Weather Scanner
+
+A temperature scanner for a fixed set of U.S. stations. It blends National Weather Service observations and forecasts with Open-Meteo models, and can optionally add Wethr, Tomorrow.io, and Kalshi bracket prices. A phone-friendly dashboard shows today's high and the overnight low, and a separate view of tomorrow.
+
+**Features**
+
+- One long-running process writes the page and serves it.
+- Today and Tomorrow. Forecast confidence, a projection chart, surrounding stations, and a short explanation of which estimate still has weight.
+- The high is a blend of a solar rise from the morning low and the NWS forecast, shifted by how the day has compared with the hourly forecast, then capped by wind, soil, rain, and the temperature already observed.
+- The overnight low is a blend of physics, climatology, persistence, and model guidance.
+- Sixteen themes, including Skyclock (the default, following the local sun) and Akane.
+- What's New is the last releases from `CHANGELOG.json`, opened from the version number.
+
+**Stack.** Python. The dashboard markup is generated by the same program. Optional vendor keys are not required: without them the process keeps the free sources and skips the market signals. These pictures were rendered from six synthetic stations (Dallas–Fort Worth, Chicago O'Hare, Miami, Denver, Seattle, and Central Park). They are not a live scan. The bias strip along the bottom is the page's built-in sample ticker.
+
+**Status.** Private and the most active of the four. Version 1.5.61, dated 5 December 2026, with 109 changelog entries. Main has 404 commits, from 27 June 2026, and the newest commit on any branch is 6 December 2026. 113 pull requests, every one opened from a `cursor/` branch by a Cursor agent: 111 merged, one still open, one closed without merging. 115 `cursor/` branches are still on the remote. The private repository name is `weather_scanner`.
+
+**Code.** 21,555 production lines and 6,061 test lines, all Python. 381 test functions in 45 files. 110 tracked files, 20 of them planning notes excluded from the line count.
+
+### Weather Scanner themes
+
+Skyclock in these shots is Dusk Violet, same Central evening.
+
+<table>
+<tr><th>Theme</th><th>Desktop, 1440×900</th><th>Phone, 390×844</th></tr>
+<tr><td>Skyclock</td><td><img src="screenshots/weather-scanner/skyclock-desktop.png" alt="Weather Scanner, Skyclock, desktop" width="440"></td><td><img src="screenshots/weather-scanner/skyclock-mobile.png" alt="Weather Scanner, Skyclock, phone" width="170"></td></tr>
+<tr><td>Akane</td><td><img src="screenshots/weather-scanner/akane-desktop.png" alt="Weather Scanner, Akane, desktop" width="440"></td><td><img src="screenshots/weather-scanner/akane-mobile.png" alt="Weather Scanner, Akane, phone" width="170"></td></tr>
+<tr><td>Default</td><td><img src="screenshots/weather-scanner/default-desktop.png" alt="Weather Scanner, Default, desktop" width="440"></td><td><img src="screenshots/weather-scanner/default-mobile.png" alt="Weather Scanner, Default, phone" width="170"></td></tr>
+<tr><td>Dark Neon</td><td><img src="screenshots/weather-scanner/dark-neon-desktop.png" alt="Weather Scanner, Dark Neon, desktop" width="440"></td><td><img src="screenshots/weather-scanner/dark-neon-mobile.png" alt="Weather Scanner, Dark Neon, phone" width="170"></td></tr>
+<tr><td>Daylight</td><td><img src="screenshots/weather-scanner/daylight-desktop.png" alt="Weather Scanner, Daylight, desktop" width="440"></td><td><img src="screenshots/weather-scanner/daylight-mobile.png" alt="Weather Scanner, Daylight, phone" width="170"></td></tr>
+<tr><td>80s</td><td><img src="screenshots/weather-scanner/synthwave-desktop.png" alt="Weather Scanner, 80s, desktop" width="440"></td><td><img src="screenshots/weather-scanner/synthwave-mobile.png" alt="Weather Scanner, 80s, phone" width="170"></td></tr>
+<tr><td>ASCII Terminal, color</td><td><img src="screenshots/weather-scanner/ascii-color-desktop.png" alt="Weather Scanner, ASCII Terminal, color, desktop" width="440"></td><td><img src="screenshots/weather-scanner/ascii-color-mobile.png" alt="Weather Scanner, ASCII Terminal, color, phone" width="170"></td></tr>
+<tr><td>ASCII Terminal, green</td><td><img src="screenshots/weather-scanner/ascii-mono-desktop.png" alt="Weather Scanner, ASCII Terminal, green, desktop" width="440"></td><td><img src="screenshots/weather-scanner/ascii-mono-mobile.png" alt="Weather Scanner, ASCII Terminal, green, phone" width="170"></td></tr>
+<tr><td>ASCII Terminal, amber</td><td><img src="screenshots/weather-scanner/ascii-amber-desktop.png" alt="Weather Scanner, ASCII Terminal, amber, desktop" width="440"></td><td><img src="screenshots/weather-scanner/ascii-amber-mobile.png" alt="Weather Scanner, ASCII Terminal, amber, phone" width="170"></td></tr>
+<tr><td>ASCII Terminal, red</td><td><img src="screenshots/weather-scanner/ascii-red-desktop.png" alt="Weather Scanner, ASCII Terminal, red, desktop" width="440"></td><td><img src="screenshots/weather-scanner/ascii-red-mobile.png" alt="Weather Scanner, ASCII Terminal, red, phone" width="170"></td></tr>
+<tr><td>BBS ANSI</td><td><img src="screenshots/weather-scanner/bbs-desktop.png" alt="Weather Scanner, BBS ANSI, desktop" width="440"></td><td><img src="screenshots/weather-scanner/bbs-mobile.png" alt="Weather Scanner, BBS ANSI, phone" width="170"></td></tr>
+<tr><td>Oklahoma State</td><td><img src="screenshots/weather-scanner/osu-desktop.png" alt="Weather Scanner, Oklahoma State, desktop" width="440"></td><td><img src="screenshots/weather-scanner/osu-mobile.png" alt="Weather Scanner, Oklahoma State, phone" width="170"></td></tr>
+<tr><td>Midnight Bloom</td><td><img src="screenshots/weather-scanner/midnight-bloom-desktop.png" alt="Weather Scanner, Midnight Bloom, desktop" width="440"></td><td><img src="screenshots/weather-scanner/midnight-bloom-mobile.png" alt="Weather Scanner, Midnight Bloom, phone" width="170"></td></tr>
+<tr><td>Peacock</td><td><img src="screenshots/weather-scanner/peacock-desktop.png" alt="Weather Scanner, Peacock, desktop" width="440"></td><td><img src="screenshots/weather-scanner/peacock-mobile.png" alt="Weather Scanner, Peacock, phone" width="170"></td></tr>
+<tr><td>Electric Dream</td><td><img src="screenshots/weather-scanner/electric-dream-desktop.png" alt="Weather Scanner, Electric Dream, desktop" width="440"></td><td><img src="screenshots/weather-scanner/electric-dream-mobile.png" alt="Weather Scanner, Electric Dream, phone" width="170"></td></tr>
+<tr><td>Christmas</td><td><img src="screenshots/weather-scanner/christmas-desktop.png" alt="Weather Scanner, Christmas, desktop" width="440"></td><td><img src="screenshots/weather-scanner/christmas-mobile.png" alt="Weather Scanner, Christmas, phone" width="170"></td></tr>
+</table>
+
+## Kalshi 15-minute bot
+
+A trading bot for Kalshi's 15-minute up/down markets, written in Go. It watches spot price on an independent feed, decides when a YES or NO position is allowed, and manages the exit. A hard max-loss and a hard max-bet are applied before an order can be built.
+
+**Features**
+
+- A non-scrolling terminal UI (Bubble Tea) with the book, feed health, and the session.
+- A read-only web dashboard. It reads the bot's own log and trade record. It does not reach the exchange.
+- An offline check of the bot's books against fill and settlement records, and a backtester that replays recorded sessions.
+- Paper mode and live mode are separate. New ideas land as log-only shadows before they can place a paper trade.
+
+**Stack.** Go for the bot, the terminal UI, and the dashboard. Python for offline research scripts. SQLite for the trade record. YAML for configuration. No release tags.
+
+**Status.** Private. Main has 1,206 commits, from 12 September 2026 through 9 November 2026. Work since then is on agent branches, through 4 December 2026. Nine pull requests, all from `cursor/` branches and all opened by a Cursor agent: one merged, eight open, seven of those still drafts. The bot is treated as paper research. These pictures are the project's own synthetic UI fixtures, not a live session. A note in the dashboard fixture that cited an account balance was removed before the screenshot. The prices in the terminal fixture are placeholders, and the banner says paper trading.
+
+**Code.** 49,548 production lines (Go 28,328, Python 20,978, shell 141, YAML 59, SQL 42) and 79,175 test lines (Go 59,395, Python 19,501, plus 279 lines of HTML fixtures). 1,896 Go `Test` functions and 2,039 Python `test_` functions. 1,019 tracked files, 612 of them planning notes excluded from the line counts. Nine `cursor/` branches.
+
+### Kalshi 15-minute bot pictures
+
+The dashboard fixture is wide, so the phone shot is the same page at 390×844. The terminal shots use the project's 100-column and 80-column text fixtures.
+
+<table>
+<tr><th></th><th>Desktop, 1440×900</th><th>Phone, 390×844</th></tr>
+<tr>
+<td>Web dashboard</td>
+<td><img src="screenshots/kalshi15-bot/dashboard-desktop.png" alt="Kalshi bot read-only dashboard, synthetic fixture, desktop" width="440"></td>
+<td><img src="screenshots/kalshi15-bot/dashboard-mobile.png" alt="Kalshi bot read-only dashboard, synthetic fixture, phone" width="170"></td>
+</tr>
+<tr>
+<td>Terminal UI</td>
+<td><img src="screenshots/kalshi15-bot/tui-desktop.png" alt="Kalshi bot paper-trading terminal, wide fixture" width="440"></td>
+<td><img src="screenshots/kalshi15-bot/tui-narrow-mobile.png" alt="Kalshi bot paper-trading terminal, narrow fixture" width="170"></td>
+</tr>
+</table>
+
+## How the work gets done
+
+**Changelogs.** Rain-Watch keeps a Keep a Changelog file, and the dashboard renders it. Twenty-four releases landed between 9 November and 4 December 2026. Weather Scanner keeps `CHANGELOG.json` and shows the recent entries in What's New. One hundred nine entries, currently 1.5.61. Temp Logger and the trading bot are not version-tagged. Their history is the commit log, and for the bot a large planning directory that is not part of the line counts above.
+
+**Tests.** Temp Logger's offline script does not touch the network (182 checks, all passing on 7 December 2026). Rain-Watch has 85 unittest methods. Weather Scanner has 381 test functions, written to run without the network. The trading bot has 1,896 Go tests and 2,039 Python tests, which is why test code outnumbers production code on that repository.
+
+**Cadence.** Weather Scanner has been in small releases since late June 2026. Rain-Watch's tagged history is a burst: 24 releases in under four weeks. The trading bot's main branch has been still since 9 November 2026, while draft agent branches have continued.
+
+**Cursor and Grok Build.** The recent history is mostly agent work.
+
+- 127 branches are named `cursor/…` (115 of them on Weather Scanner).
+- All 124 pull requests across Rain-Watch, Weather Scanner, and the trading bot were opened from a `cursor/` branch, and each body carries a Cursor agent marker.
+- 1,203 of 1,888 commits include a `Co-authored-by` trailer. Most of those name a Claude model. Fifteen commits on the trading bot name Cursor directly. Temp Logger has no `cursor/` branches, but 12 of its 22 commits carry a Claude co-author trailer.
+
+**One Grok Bot per app.** Benjamin now runs a separate Grok Bot for Rain-Watch, for Weather Scanner, and for the Kalshi 15-minute bot. Each bot launches Grok Build cloud agents to make code changes. The same bot deploys that app to a Raspberry Pi and restarts the service there. Temp Logger is the earlier job: it still runs on a Pi on a timer, and it is not part of this per-app bot setup.
+
+```mermaid
+flowchart LR
+  A[Benjamin] --> B[Per-app Grok Bot]
+  B --> C[Grok Build cloud agent]
+  C --> D[GitHub]
+  D --> E[Raspberry Pi]
+  E --> F[Service restart]
+```
+
+Rain-Watch, Weather Scanner, and the Kalshi 15-minute bot each have their own bot on that path.
+
+## How the numbers were counted
+
+- Commits on main: `git rev-list --count main`.
+- Commits on all branches: `git rev-list --count --all`, so a commit reachable from more than one branch is counted once.
+- Dates are the commit timestamps on those histories.
+- Tracked files: `git ls-files` on main.
+- Lines: `cloc` 1.98, the `code` column only. Test files are `tests/`, `test_*.py`, `*_test.go`, and `testdata/`. Everything else in the code set is production. Excluded from both: `.planning`, `docs`, `screenshots`, the Rain-Watch design handoff, `fixtures`, vendored directories, markdown, JSON, and images.
+- Tests: `check(` calls in Temp Logger, `def test_` in Python, and `func Test` in Go.
+- Pull requests and `cursor/` branches were counted from the GitHub repository, including open, merged, and draft requests.
