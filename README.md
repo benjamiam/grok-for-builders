@@ -9,21 +9,21 @@ benjamiam is an EMT and EMS field training officer in the Dallas area, and a sel
 
 This page is a public overview for reviewers of xAI's [Grok for Builders](https://grok.com/builders) program. The five products below are private. Their source is not in this repository. What is here is what they do, how far along they are, and pictures of the interfaces.
 
-Numbers were measured on 7 December 2026.
+Numbers were measured on 14 December 2026.
 
 ## How the work gets done
 
-**Changelogs.** Rain-Watch keeps a Keep a Changelog file, and the dashboard renders it. Twenty-four releases landed between 9 November and 4 December 2026. Weather Scanner keeps `CHANGELOG.json` and shows the recent entries in What's New. One hundred nine entries, currently 1.5.61. Temp Logger, Nest Runtime, and the trading bot are not version-tagged. Their history is the commit log, and for the bot a large planning directory that is not part of the line counts in the table below.
+**Changelogs.** Rain-Watch keeps a Keep a Changelog file, and the dashboard renders it. Twenty-four releases landed between 9 November and 4 December 2026. Weather Scanner keeps `CHANGELOG.json` and shows the recent entries in What's New. One hundred thirteen entries, currently 1.5.65. Temp Logger, Nest Runtime, and the trading bot are not version-tagged. Their history is the commit log, and for the bot a large planning directory that is not part of the line counts in the table below.
 
-**Tests.** Temp Logger's offline script does not touch the network (182 checks, all passing on 7 December 2026). Rain-Watch has 85 unittest methods. Weather Scanner has 381 test functions, written to run without the network. The trading bot has 1,896 Go tests and 2,039 Python tests, which is why test code outnumbers production code on that repository. Nest Runtime has no test suite.
+**Tests.** Temp Logger's offline script does not touch the network (182 checks, all passing on 7 December 2026). Rain-Watch has 85 unittest methods. Weather Scanner has 403 test functions, written to run without the network. The trading bot has 1,896 Go tests and 2,039 Python tests, which is why test code outnumbers production code on that repository. Nest Runtime has no test suite.
 
-**Cadence.** Weather Scanner has been in small releases since late June 2026. Rain-Watch's tagged history is a burst: 24 releases in under four weeks. The trading bot's main branch has been still since 9 November 2026, while draft agent branches have continued.
+**Cadence.** Weather Scanner has been in small releases since late June 2026. Rain-Watch's tagged history is a burst: 24 releases in under four weeks. The trading bot's main branch has been still since 9 November 2026. Draft agent branches continued through 14 December 2026, and the newest one keeps paper trading on a single spot-based rule.
 
 **Cursor and Grok Build.** The recent history is mostly agent work.
 
-- 127 branches are named `cursor/…` (115 of them on Weather Scanner).
-- All 124 pull requests across Rain-Watch, Weather Scanner, and the trading bot were opened from a `cursor/` branch, and each body carries a Cursor agent marker.
-- 1,203 of 1,901 commits include a `Co-authored-by` trailer. Most of those name a Claude model. Fifteen commits on the trading bot name Cursor directly. Temp Logger has no `cursor/` branches, but 12 of its 22 commits carry a Claude co-author trailer. Nest Runtime has neither agent branches nor co-author trailers.
+- 134 branches are named `cursor/…` (119 of them on Weather Scanner).
+- All 131 pull requests across Rain-Watch, Weather Scanner, and the trading bot were opened from a `cursor/` branch, and each body carries a Cursor agent marker.
+- 1,215 of 1,943 commits include a `Co-authored-by` trailer. Most of those name a Claude model. Fifteen commits on the trading bot name Cursor directly. Temp Logger has no `cursor/` branches, but 12 of its 22 commits carry a Claude co-author trailer. Nest Runtime has neither agent branches nor co-author trailers.
 
 **One Grok Bot per app.** benjamiam now runs a separate Grok Bot for Rain-Watch, for Weather Scanner, and for the Kalshi 15-minute bot. Each bot launches Grok Build cloud agents to make code changes. The same bot deploys that app to a Raspberry Pi and restarts the service there. Temp Logger is the earlier job: it still runs on a Pi on a timer, and it is not part of this per-app bot setup.
 
@@ -42,19 +42,19 @@ Rain-Watch, Weather Scanner, and the Kalshi 15-minute bot each have their own bo
 
 | | Temp Logger | Rain-Watch | Weather Scanner | Kalshi 15-minute bot | Nest Runtime | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Commits on main | 21 | 174 | 404 | 1,206 | 13 | 1,818 |
-| Commits, all branches | 22 | 175 | 474 | 1,217 | 13 | 1,901 |
+| Commits on main | 21 | 174 | 412 | 1,206 | 13 | 1,826 |
+| Commits, all branches | 22 | 175 | 512 | 1,221 | 13 | 1,943 |
 | First commit | 2026-06-27 | 2026-07-08 | 2026-06-27 | 2026-09-12 | 2026-06-29 | 2026-06-27 |
-| Latest commit on main | 2026-09-04 | 2026-12-04 | 2026-12-05 | 2026-11-09 | 2026-07-25 | — |
-| Latest commit, any branch | 2026-10-23 | 2026-12-04 | 2026-12-06 | 2026-12-04 | 2026-07-25 | 2026-12-06 |
-| Tracked files | 37 | 72 | 110 | 1,019 | 24 | 1,262 |
-| Production code lines | 3,282 | 10,449 | 21,555 | 49,548 | 1,792 | 86,626 |
-| Test code lines | 582 | 1,914 | 6,061 | 79,175 | 0 | 87,732 |
-| Tests | 182 checks | 85 | 381 | 3,935 | 0 | — |
-| Version | none | 1.1.23 | 1.5.61 | none | none | — |
-| Changelog entries | — | 24 | 109 | — | — | — |
-| Pull requests | 0 | 2 | 113 | 9 | 0 | 124 |
-| `cursor/` branches | 0 | 3 | 115 | 9 | 0 | 127 |
+| Latest commit on main | 2026-09-04 | 2026-12-04 | 2026-12-14 | 2026-11-09 | 2026-07-25 | — |
+| Latest commit, any branch | 2026-10-23 | 2026-12-04 | 2026-12-14 | 2026-12-14 | 2026-07-25 | 2026-12-14 |
+| Tracked files | 37 | 72 | 112 | 1,019 | 24 | 1,264 |
+| Production code lines | 3,282 | 10,449 | 22,065 | 49,548 | 1,792 | 87,136 |
+| Test code lines | 582 | 1,914 | 6,352 | 79,175 | 0 | 88,023 |
+| Tests | 182 checks | 85 | 403 | 3,935 | 0 | — |
+| Version | none | 1.1.23 | 1.5.65 | none | none | — |
+| Changelog entries | — | 24 | 113 | — | — | — |
+| Pull requests | 0 | 2 | 117 | 12 | 0 | 131 |
+| `cursor/` branches | 0 | 3 | 119 | 12 | 0 | 134 |
 
 Production and test lines are `cloc` code lines. Comments, blank lines, markdown, planning notes, screenshots, and data files are not in those counts. The Kalshi repository's 1,019 tracked files include 612 planning notes, which are excluded from the line counts. Details are at the bottom.
 
@@ -145,17 +145,18 @@ A temperature scanner for a fixed set of U.S. stations. It blends National Weath
 - The high is a blend of a solar rise from the morning low and the NWS forecast, shifted by how the day has compared with the hourly forecast, then capped by wind, soil, rain, and the temperature already observed.
 - The overnight low is a blend of physics, climatology, persistence, and model guidance.
 - Sixteen themes, including Skyclock (the default, following the local sun) and Akane.
+- On a phone, the filters fold into the header and each station is one line.
 - What's New is the last releases from `CHANGELOG.json`, opened from the version number.
 
 **Stack.** Python. The dashboard markup is generated by the same program. Optional vendor keys are not required: without them the process keeps the free sources and skips the market signals. These pictures were rendered from six synthetic stations (Dallas–Fort Worth, Chicago O'Hare, Miami, Denver, Seattle, and Central Park). They are not a live scan. The bias strip along the bottom is the page's built-in sample ticker.
 
-**Status.** Private and the most active of the five. Version 1.5.61, dated 5 December 2026, with 109 changelog entries. Main has 404 commits, from 27 June 2026, and the newest commit on any branch is 6 December 2026. 113 pull requests, every one opened from a `cursor/` branch by a Cursor agent: 111 merged, one still open, one closed without merging. 115 `cursor/` branches are still on the remote. The private repository name is `weather_scanner`.
+**Status.** Private and the most active of the five. Version 1.5.65, dated 14 December 2026, with 113 changelog entries. Since 5 December the releases keep a fast-rising morning high from being pulled down at noon, and they fold the phone list. Main has 412 commits, from 27 June 2026, and the newest commit on any branch is 14 December 2026. 117 pull requests, every one opened from a `cursor/` branch by a Cursor agent: 115 merged, one still open, one closed without merging. 119 `cursor/` branches are still on the remote. The private repository name is `weather_scanner`.
 
-**Code.** 21,555 production lines and 6,061 test lines, all Python. 381 test functions in 45 files. 110 tracked files, 20 of them planning notes excluded from the line count.
+**Code.** 22,065 production lines and 6,352 test lines, all Python. 403 test functions in 47 files. 112 tracked files, 20 of them planning notes excluded from the line count.
 
 ### Weather Scanner themes
 
-Skyclock in these shots is Dusk Violet, same Central evening.
+Skyclock in these shots is First Light, a Central morning. The phone shots show the folded header and the one-line station list.
 
 <table>
 <tr><th>Theme</th><th>Desktop, 1440×900</th><th>Phone, 390×844</th></tr>
@@ -190,9 +191,9 @@ A trading bot for Kalshi's 15-minute up/down markets, written in Go. It watches 
 
 **Stack.** Go for the bot, the terminal UI, and the dashboard. Python for offline research scripts. SQLite for the trade record. YAML for configuration. No release tags.
 
-**Status.** Private. Main has 1,206 commits, from 12 September 2026 through 9 November 2026. Work since then is on agent branches, through 4 December 2026. Nine pull requests, all from `cursor/` branches and all opened by a Cursor agent: one merged, eight open, seven of those still drafts. The bot is treated as paper research. These pictures are the project's own synthetic UI fixtures, not a live session. A note in the dashboard fixture that cited an account balance was removed before the screenshot. The prices in the terminal fixture are placeholders, and the banner says paper trading.
+**Status.** Private. Main has 1,206 commits, from 12 September 2026 through 9 November 2026. Agent branches continued through 14 December 2026. Twelve pull requests, all from `cursor/` branches and all opened by a Cursor agent: one merged, eleven open, ten of those still drafts. The newest draft keeps paper trading on one spot-based rule and retires the older paper entry rules. That change is not on main, so the pictures below are unchanged. The bot is treated as paper research. These pictures are the project's own synthetic UI fixtures, not a live session. A note in the dashboard fixture that cited an account balance was removed before the screenshot. The prices in the terminal fixture are placeholders, and the banner says paper trading.
 
-**Code.** 49,548 production lines (Go 28,328, Python 20,978, shell 141, YAML 59, SQL 42) and 79,175 test lines (Go 59,395, Python 19,501, plus 279 lines of HTML fixtures). 1,896 Go `Test` functions and 2,039 Python `test_` functions. 1,019 tracked files, 612 of them planning notes excluded from the line counts. Nine `cursor/` branches.
+**Code.** 49,548 production lines (Go 28,328, Python 20,978, shell 141, YAML 59, SQL 42) and 79,175 test lines (Go 59,395, Python 19,501, plus 279 lines of HTML fixtures). 1,896 Go `Test` functions and 2,039 Python `test_` functions. 1,019 tracked files, 612 of them planning notes excluded from the line counts. Twelve `cursor/` branches.
 
 ### Kalshi 15-minute bot pictures
 
