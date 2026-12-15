@@ -9,21 +9,21 @@ benjamiam is an EMT and EMS field training officer in the Dallas area, and a sel
 
 This page is a public overview for reviewers of xAI's [Grok for Builders](https://grok.com/builders) program. The five products below are private. Their source is not in this repository. What is here is what they do, how far along they are, and pictures of the interfaces.
 
-Numbers were measured on 14 December 2026.
+Numbers were measured on 15 December 2026.
 
 ## How the work gets done
 
-**Changelogs.** Rain-Watch keeps a Keep a Changelog file, and the dashboard renders it. Twenty-four releases landed between 9 November and 4 December 2026. Weather Scanner keeps `CHANGELOG.json` and shows the recent entries in What's New. One hundred thirteen entries, currently 1.5.65. Temp Logger, Nest Runtime, and the trading bot are not version-tagged. Their history is the commit log, and for the bot a large planning directory that is not part of the line counts in the table below.
+**Changelogs.** Rain-Watch keeps a Keep a Changelog file, and the dashboard renders it. Twenty-five releases landed between 9 November and 15 December 2026. Weather Scanner keeps `CHANGELOG.json` and shows the recent entries in What's New. One hundred thirteen entries, currently 1.5.65. Temp Logger, Nest Runtime, and the trading bot are not version-tagged. Their history is the commit log, and for the bot a large planning directory that is not part of the line counts in the table below.
 
-**Tests.** Temp Logger's offline script does not touch the network (182 checks, all passing on 7 December 2026). Rain-Watch has 85 unittest methods. Weather Scanner has 403 test functions, written to run without the network. The trading bot has 1,896 Go tests and 2,039 Python tests, which is why test code outnumbers production code on that repository. Nest Runtime has no test suite.
+**Tests.** Temp Logger's offline script does not touch the network (182 checks, all passing on 7 December 2026). Rain-Watch has 92 unittest methods. Weather Scanner has 403 test functions, written to run without the network. The trading bot has 1,896 Go tests and 2,039 Python tests, which is why test code outnumbers production code on that repository. Nest Runtime has no test suite.
 
-**Cadence.** Weather Scanner has been in small releases since late June 2026. Rain-Watch's tagged history is a burst: 24 releases in under four weeks. The trading bot's main branch has been still since 9 November 2026. Draft agent branches continued through 14 December 2026, and the newest one keeps paper trading on a single spot-based rule.
+**Cadence.** Weather Scanner has been in small releases since late June 2026. Rain-Watch's tagged history is 25 releases from 9 November through 15 December 2026, now at 1.1.24. The trading bot's main branch has been still since 9 November 2026. Draft agent branches continued through 14 December 2026, and the newest one keeps paper trading on a single spot-based rule.
 
 **Cursor and Grok Build.** The recent history is mostly agent work.
 
 - 134 branches are named `cursor/…` (119 of them on Weather Scanner).
 - All 131 pull requests across Rain-Watch, Weather Scanner, and the trading bot were opened from a `cursor/` branch, and each body carries a Cursor agent marker.
-- 1,215 of 1,943 commits include a `Co-authored-by` trailer. Most of those name a Claude model. Fifteen commits on the trading bot name Cursor directly. Temp Logger has no `cursor/` branches, but 12 of its 22 commits carry a Claude co-author trailer. Nest Runtime has neither agent branches nor co-author trailers.
+- 1,216 of 1,944 commits include a `Co-authored-by` trailer. Most of those name a Claude model. Fifteen commits on the trading bot name Cursor directly. Temp Logger has no `cursor/` branches, but 12 of its 22 commits carry a Claude co-author trailer. Nest Runtime has neither agent branches nor co-author trailers.
 
 **One Grok Bot per app.** benjamiam now runs a separate Grok Bot for Rain-Watch, for Weather Scanner, and for the Kalshi 15-minute bot. Each bot launches Grok Build cloud agents to make code changes. The same bot deploys that app to a Raspberry Pi and restarts the service there. Temp Logger is the earlier job: it still runs on a Pi on a timer, and it is not part of this per-app bot setup.
 
@@ -42,17 +42,17 @@ Rain-Watch, Weather Scanner, and the Kalshi 15-minute bot each have their own bo
 
 | | Temp Logger | Rain-Watch | Weather Scanner | Kalshi 15-minute bot | Nest Runtime | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Commits on main | 21 | 174 | 412 | 1,206 | 13 | 1,826 |
-| Commits, all branches | 22 | 175 | 512 | 1,221 | 13 | 1,943 |
+| Commits on main | 21 | 175 | 412 | 1,206 | 13 | 1,827 |
+| Commits, all branches | 22 | 176 | 512 | 1,221 | 13 | 1,944 |
 | First commit | 2026-06-27 | 2026-07-08 | 2026-06-27 | 2026-09-12 | 2026-06-29 | 2026-06-27 |
-| Latest commit on main | 2026-09-04 | 2026-12-04 | 2026-12-14 | 2026-11-09 | 2026-07-25 | — |
-| Latest commit, any branch | 2026-10-23 | 2026-12-04 | 2026-12-14 | 2026-12-14 | 2026-07-25 | 2026-12-14 |
-| Tracked files | 37 | 72 | 112 | 1,019 | 24 | 1,264 |
-| Production code lines | 3,282 | 10,449 | 22,065 | 49,548 | 1,792 | 87,136 |
-| Test code lines | 582 | 1,914 | 6,352 | 79,175 | 0 | 88,023 |
-| Tests | 182 checks | 85 | 403 | 3,935 | 0 | — |
-| Version | none | 1.1.23 | 1.5.65 | none | none | — |
-| Changelog entries | — | 24 | 113 | — | — | — |
+| Latest commit on main | 2026-09-04 | 2026-12-15 | 2026-12-14 | 2026-11-09 | 2026-07-25 | — |
+| Latest commit, any branch | 2026-10-23 | 2026-12-15 | 2026-12-14 | 2026-12-14 | 2026-07-25 | 2026-12-15 |
+| Tracked files | 37 | 73 | 112 | 1,019 | 24 | 1,265 |
+| Production code lines | 3,282 | 10,870 | 22,065 | 49,548 | 1,792 | 87,557 |
+| Test code lines | 582 | 2,004 | 6,352 | 79,175 | 0 | 88,113 |
+| Tests | 182 checks | 92 | 403 | 3,935 | 0 | — |
+| Version | none | 1.1.24 | 1.5.65 | none | none | — |
+| Changelog entries | — | 25 | 113 | — | — | — |
 | Pull requests | 0 | 2 | 117 | 12 | 0 | 131 |
 | `cursor/` branches | 0 | 3 | 119 | 12 | 0 | 134 |
 
@@ -104,20 +104,23 @@ A live dashboard for a fixed roster of 39 NWS/ASOS stations. Each station gets a
 **Features**
 
 - Cards, a map, a table, a full-screen cycle, and a station detail.
+- The table is an eight-column ledger: Station, Status, Nearest echo, Rain chance, Hours until, Next day, Rain today, and Updated. Radar, the hourly graph, and the other detail open inside the row, and that row stays open across refreshes.
+- Group by status splits the table into Raining now, Rain nearby, Rain likely, and Dry.
 - Status, a rain score, today's gauge rain, the 24-hour chance, and an arrival time when a cell is approaching.
-- Hide stations that have already rained today, and keep a station visible when rain is still expected tomorrow.
+- Hide stations that have already rained today, and keep a station visible when rain is still expected tomorrow. A footer lists the stations that hide.
+- The hourly graph uses a 24-hour clock in the station's own timezone and a vertical Now marker.
 - Eleven themes. Skyclock follows the viewer's local time through the evening and the night. Akane is a fixed madder-root gradient.
 - What's New is read from the changelog. The running version is a `VERSION` file.
 
 **Stack.** Python, FastAPI, and a no-build front end (HTML, CSS, and JavaScript). It is meant to run on a Raspberry Pi. `demo` mode never calls the radar feed and is what these pictures use. The LIVE badge in the screenshots is that demo feed.
 
-**Status.** Private and active. Version 1.1.23, dated 4 December 2026. The changelog records 24 releases from 1.1.0 (9 November 2026) through 1.1.23. Main has 174 commits, from 8 July 2026. Two pull requests, both opened from `cursor/` branches by a Cursor agent: one merged, one still open. Three `cursor/` branches are still on the remote.
+**Status.** Private and active. Version 1.1.24, dated 15 December 2026, is the build on the Pi. The changelog records 25 releases from 1.1.0 (9 November 2026) through 1.1.24. Main has 175 commits, from 8 July 2026. Two pull requests, both opened from `cursor/` branches by a Cursor agent: one merged, one still open. Three `cursor/` branches are still on the remote.
 
-**Code.** 10,449 production lines (Python 5,389, JavaScript 3,740, CSS 1,184, HTML 104, shell 32) and 1,914 test lines. 85 unittest methods in 9 files. 72 tracked files.
+**Code.** 10,870 production lines (Python 5,389, JavaScript 4,070, CSS 1,275, HTML 104, shell 32) and 2,004 test lines. 92 unittest methods in 10 files. 73 tracked files.
 
 ### Rain-Watch themes
 
-Skyclock in these shots is the Sunset Fire phase, because the browser clock was US Central evening.
+Skyclock in these shots is the Sunset Fire phase, because the browser clock was US Central evening. These are the card view. The 1.1.24 table is described above.
 
 <table>
 <tr><th>Theme</th><th>Desktop, 1440×900</th><th>Phone, 390×844</th></tr>
