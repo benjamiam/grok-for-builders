@@ -9,21 +9,21 @@ benjamiam is an EMT and EMS field training officer in the Dallas area, and a sel
 
 This page is a public overview for reviewers of xAI's [Grok for Builders](https://grok.com/builders) program. The five products below are private. Their source is not in this repository. What is here is what they do, how far along they are, and pictures of the interfaces.
 
-Numbers were measured on 15 December 2026. Rain-Watch is 1.1.26.
+Numbers were measured on 15 December 2026. Rain-Watch is 1.1.33. Weather Scanner is 1.5.66.
 
 ## How the work gets done
 
-**Changelogs.** Rain-Watch keeps a Keep a Changelog file, and the dashboard renders it. Twenty-seven releases landed between 9 November and 15 December 2026. Weather Scanner keeps `CHANGELOG.json` and shows the recent entries in What's New. One hundred thirteen entries, currently 1.5.65. Temp Logger, Nest Runtime, and the trading bot are not version-tagged. Their history is the commit log, and for the bot a large planning directory that is not part of the line counts in the table below.
+**Changelogs.** Rain-Watch keeps a Keep a Changelog file, and the dashboard renders it. Thirty-four releases landed between 9 November and 15 December 2026. Weather Scanner keeps `CHANGELOG.json` and shows the recent entries in What's New. One hundred fourteen entries, currently 1.5.66. Temp Logger, Nest Runtime, and the trading bot are not version-tagged. Their history is the commit log, and for the bot a large planning directory that is not part of the line counts in the table below.
 
-**Tests.** Temp Logger's offline script does not touch the network (182 checks, all passing on 7 December 2026). Rain-Watch has 101 unittest methods. Weather Scanner has 403 test functions, written to run without the network. The trading bot has 1,896 Go tests and 2,039 Python tests, which is why test code outnumbers production code on that repository. Nest Runtime has no test suite.
+**Tests.** Temp Logger's offline script does not touch the network (182 checks, all passing on 7 December 2026). Rain-Watch has 106 unittest methods. Weather Scanner has 409 test functions, written to run without the network. The trading bot has 1,896 Go tests and 2,039 Python tests, which is why test code outnumbers production code on that repository. Nest Runtime has no test suite.
 
-**Cadence.** Weather Scanner has been in small releases since late June 2026. Rain-Watch's tagged history is 27 releases from 9 November through 15 December 2026, now at 1.1.26. The trading bot's main branch has been still since 9 November 2026. Draft agent branches continued through 14 December 2026, and the newest one keeps paper trading on a single spot-based rule.
+**Cadence.** Weather Scanner has been in small releases since late June 2026. Rain-Watch's tagged history is 34 releases from 9 November through 15 December 2026, now at 1.1.33. The trading bot's main branch has been still since 9 November 2026. Draft agent branches continued through 14 December 2026, and the newest one keeps paper trading on a single spot-based rule.
 
 **Cursor and Grok Build.** The recent history is mostly agent work.
 
 - 134 branches are named `cursor/…` (119 of them on Weather Scanner).
-- All 131 pull requests across Rain-Watch, Weather Scanner, and the trading bot were opened from a `cursor/` branch, and each body carries a Cursor agent marker.
-- 1,218 of 1,946 commits include a `Co-authored-by` trailer. Most of those name a Claude model. Fifteen commits on the trading bot name Cursor directly. Temp Logger has no `cursor/` branches, but 12 of its 22 commits carry a Claude co-author trailer. Nest Runtime has neither agent branches nor co-author trailers.
+- All 132 pull requests across Rain-Watch, Weather Scanner, and the trading bot were opened from a `cursor/` branch, and each body carries a Cursor agent marker.
+- 1,227 of 1,955 commits include a `Co-authored-by` trailer. Most of those name a Claude model. Fifteen commits on the trading bot name Cursor directly. Temp Logger has no `cursor/` branches, but 12 of its 22 commits carry a Claude co-author trailer. Nest Runtime has neither agent branches nor co-author trailers.
 
 **One Grok Bot per app.** benjamiam now runs a separate Grok Bot for Rain-Watch, for Weather Scanner, and for the Kalshi 15-minute bot. Each bot launches Grok Build cloud agents to make code changes. The same bot deploys that app to a Raspberry Pi and restarts the service there. Temp Logger is the earlier job: it still runs on a Pi on a timer, and it is not part of this per-app bot setup.
 
@@ -42,18 +42,18 @@ Rain-Watch, Weather Scanner, and the Kalshi 15-minute bot each have their own bo
 
 | | Temp Logger | Rain-Watch | Weather Scanner | Kalshi 15-minute bot | Nest Runtime | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Commits on main | 21 | 177 | 412 | 1,206 | 13 | 1,829 |
-| Commits, all branches | 22 | 178 | 512 | 1,221 | 13 | 1,946 |
+| Commits on main | 21 | 184 | 414 | 1,206 | 13 | 1,838 |
+| Commits, all branches | 22 | 185 | 514 | 1,221 | 13 | 1,955 |
 | First commit | 2026-06-27 | 2026-07-08 | 2026-06-27 | 2026-09-12 | 2026-06-29 | 2026-06-27 |
 | Latest commit on main | 2026-09-04 | 2026-12-15 | 2026-12-14 | 2026-11-09 | 2026-07-25 | — |
 | Latest commit, any branch | 2026-10-23 | 2026-12-15 | 2026-12-14 | 2026-12-14 | 2026-07-25 | 2026-12-15 |
-| Tracked files | 37 | 75 | 112 | 1,019 | 24 | 1,267 |
-| Production code lines | 3,282 | 11,189 | 22,065 | 49,548 | 1,792 | 87,876 |
-| Test code lines | 582 | 2,152 | 6,352 | 79,175 | 0 | 88,261 |
-| Tests | 182 checks | 101 | 403 | 3,935 | 0 | — |
-| Version | none | 1.1.26 | 1.5.65 | none | none | — |
-| Changelog entries | — | 27 | 113 | — | — | — |
-| Pull requests | 0 | 2 | 117 | 12 | 0 | 131 |
+| Tracked files | 37 | 79 | 112 | 1,019 | 24 | 1,271 |
+| Production code lines | 3,282 | 11,942 | 22,314 | 49,548 | 1,792 | 88,878 |
+| Test code lines | 582 | 2,330 | 6,452 | 79,175 | 0 | 88,539 |
+| Tests | 182 checks | 106 | 409 | 3,935 | 0 | — |
+| Version | none | 1.1.33 | 1.5.66 | none | none | — |
+| Changelog entries | — | 34 | 114 | — | — | — |
+| Pull requests | 0 | 2 | 118 | 12 | 0 | 132 |
 | `cursor/` branches | 0 | 3 | 119 | 12 | 0 | 134 |
 
 Production and test lines are `cloc` code lines. Comments, blank lines, markdown, planning notes, screenshots, and data files are not in those counts. The Kalshi repository's 1,019 tracked files include 612 planning notes, which are excluded from the line counts. Details are at the bottom.
@@ -104,24 +104,26 @@ A live dashboard for a fixed roster of 39 NWS/ASOS stations. Each station gets a
 **Features**
 
 - Cards, Hourlys, and the table share four groups: Raining now, Rain nearby, Rain likely, and Dry. Dry stations are compact chips.
-- A tile has one status pill. On a desktop, stations that are raining or nearby also get a radar thumbnail. Opening a tile shows a hero card: the chance, a 24-hour strip with a Now marker, the radar, and the other signals. On a phone that detail is a bottom drawer, and up to six wet radars sit in a two-across grid.
+- The Cards radar grid leads with pinned stations, then the wettest live radars, and says so in the heading. Every tile has a pin and a short hourly rain-chance strip with a Now marker.
+- Radar sits on a basemap (coastlines, water, state borders, major roads, and town labels), drawn once per station. Panels have rounded corners.
 - Compare pins two to four stations as side-by-side radars. Only a pinned or visible radar animates.
-- The table is an eight-column ledger: Station, Status, Nearest echo, Rain chance, Hours until, Next day, Rain today, and Updated. An expanded row stays open across refreshes.
-- Hide rained is one switch shared by Cards and Table. A footer lists the stations it hides.
-- Full Screen is radar-first and fits a phone with no scrolling.
+- The table is an eight-column ledger. The expanded card has no inner scrollbar. On a desktop the radar is on the left and the graph is on the right, with Close in the header. On a phone the card is compact. Opening a row does not jump the page.
+- Hide rained, shared by Cards and Table, hides a station only after its own gauge confirms at least 0.01 in today. A trace stays visible and gets a Trace chip. A footer lists the stations that hide.
+- Full Screen is radar-first. Its overlays share one 12% tint and no blur, so the radar keeps its shape. The station line sits under the status line, and the hourly strip has the same tint and a Now marker. On a phone the view fits with no scrolling.
+- Columbus and Indianapolis stay on Cards and Table, with their settlement reports and nearest radar, and stay off the Hourlys list.
 - Frosted glass is a toggle. Off, panels use the theme's solid color.
 - Eleven themes. Skyclock follows the viewer's local time. Akane is a fixed madder-root gradient.
 - What's New is read from the changelog. The running version is a `VERSION` file.
 
 **Stack.** Python, FastAPI, and a no-build front end (HTML, CSS, and JavaScript). It is meant to run on a Raspberry Pi. `demo` mode never calls the radar feed and is what these pictures use. The LIVE badge in the screenshots is that demo feed.
 
-**Status.** Private and active. Version 1.1.26, dated 15 December 2026, is the build on the Pi. The changelog records 27 releases from 1.1.0 (9 November 2026) through 1.1.26. Main has 177 commits, from 8 July 2026. Two pull requests, both opened from `cursor/` branches by a Cursor agent: one merged, one still open. Three `cursor/` branches are still on the remote.
+**Status.** Private and active. Version 1.1.33, dated 15 December 2026, is the build on the Pi. The changelog records 34 releases from 1.1.0 (9 November 2026) through 1.1.33. Main has 184 commits, from 8 July 2026. Two pull requests, both opened from `cursor/` branches by a Cursor agent: one merged, one still open. Three `cursor/` branches are still on the remote.
 
-**Code.** 11,189 production lines (Python 5,389, JavaScript 4,254, CSS 1,400, HTML 114, shell 32) and 2,152 test lines. 101 unittest methods in 12 files. 75 tracked files.
+**Code.** 11,942 production lines (Python 5,870, JavaScript 4,393, CSS 1,533, HTML 114, shell 32) and 2,330 test lines. 106 unittest methods in 13 files. 79 tracked files.
 
 ### Rain-Watch themes
 
-Skyclock in these shots is Midnight, a Central evening. The tiles are the 1.1.26 groups, with radar thumbnails on the wet stations. Compare is Radar Ops with Seattle, Chicago O'Hare, and Dallas pinned. The phone shots are the two-across radar grid and the bottom drawer.
+Skyclock in these shots is Astronomical Dawn. The Cards view is 1.1.33: pinned and wet radars first, hourly strips, and pins. Dallas shows the Trace chip. Compare is Radar Ops with Seattle, Chicago O'Hare, and Dallas. Full Screen shows the tinted hourly strip. The table shots are the expanded Dallas card.
 
 <table>
 <tr><th>Theme</th><th>Desktop, 1440×900</th><th>Phone, 390×844</th></tr>
@@ -137,7 +139,8 @@ Skyclock in these shots is Midnight, a Central evening. The tiles are the 1.1.26
 <tr><td>Skyclock</td><td><img src="screenshots/rain-watch/skyclock-desktop.png" alt="Rain-Watch, Skyclock, desktop" width="440"></td><td><img src="screenshots/rain-watch/skyclock-mobile.png" alt="Rain-Watch, Skyclock, phone" width="170"></td></tr>
 <tr><td>Akane</td><td><img src="screenshots/rain-watch/akane-desktop.png" alt="Rain-Watch, Akane, desktop" width="440"></td><td><img src="screenshots/rain-watch/akane-mobile.png" alt="Rain-Watch, Akane, phone" width="170"></td></tr>
 <tr><td>Compare</td><td><img src="screenshots/rain-watch/compare-desktop.png" alt="Rain-Watch Compare, three pinned radars, desktop" width="440"></td><td><img src="screenshots/rain-watch/phone-radars-mobile.png" alt="Rain-Watch phone radar grid" width="170"></td></tr>
-<tr><td>Station drawer</td><td></td><td><img src="screenshots/rain-watch/phone-drawer-mobile.png" alt="Rain-Watch station drawer on a phone" width="170"></td></tr>
+<tr><td>Full Screen</td><td><img src="screenshots/rain-watch/fullscreen-desktop.png" alt="Rain-Watch Full Screen with the hourly strip, desktop" width="440"></td><td><img src="screenshots/rain-watch/fullscreen-mobile.png" alt="Rain-Watch Full Screen on a phone" width="170"></td></tr>
+<tr><td>Table</td><td><img src="screenshots/rain-watch/table-desktop.png" alt="Rain-Watch expanded table card, desktop" width="440"></td><td><img src="screenshots/rain-watch/table-mobile.png" alt="Rain-Watch expanded table card on a phone" width="170"></td></tr>
 </table>
 
 ## Weather Scanner
@@ -156,9 +159,9 @@ A temperature scanner for a fixed set of U.S. stations. It blends National Weath
 
 **Stack.** Python. The dashboard markup is generated by the same program. Optional vendor keys are not required: without them the process keeps the free sources and skips the market signals. These pictures were rendered from six synthetic stations (Dallas–Fort Worth, Chicago O'Hare, Miami, Denver, Seattle, and Central Park). They are not a live scan. The bias strip along the bottom is the page's built-in sample ticker.
 
-**Status.** Private and the most active of the five. Version 1.5.65, dated 14 December 2026, with 113 changelog entries. Since 5 December the releases keep a fast-rising morning high from being pulled down at noon, and they fold the phone list. Main has 412 commits, from 27 June 2026, and the newest commit on any branch is 14 December 2026. 117 pull requests, every one opened from a `cursor/` branch by a Cursor agent: 115 merged, one still open, one closed without merging. 119 `cursor/` branches are still on the remote. The private repository name is `weather_scanner`.
+**Status.** Private and the most active of the five. Version 1.5.66, dated 14 December 2026, with 114 changelog entries. 1.5.66 scores the cloud and neighbor gates on a real holdout. The phone list is unchanged, so the pictures below are still the 1.5.65 shots. Main has 414 commits, from 27 June 2026, and the newest commit on any branch is 14 December 2026. 118 pull requests, every one opened from a `cursor/` branch by a Cursor agent: 116 merged, one still open, one closed without merging. 119 `cursor/` branches are still on the remote. The private repository name is `weather_scanner`.
 
-**Code.** 22,065 production lines and 6,352 test lines, all Python. 403 test functions in 47 files. 112 tracked files, 20 of them planning notes excluded from the line count.
+**Code.** 22,314 production lines and 6,452 test lines, all Python. 409 test functions in 47 files. 112 tracked files, 20 of them planning notes excluded from the line count.
 
 ### Weather Scanner themes
 
