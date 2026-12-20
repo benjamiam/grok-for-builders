@@ -9,21 +9,21 @@ benjamiam is an EMT and EMS field training officer in the Dallas area, and a sel
 
 This page is a public overview for reviewers of xAI's [Grok for Builders](https://grok.com/builders) program. The five products below are private. Their source is not in this repository. What is here is what they do, how far along they are, and pictures of the interfaces.
 
-Numbers were measured on 16 December 2026. Rain-Watch is 1.1.40. Weather Scanner is 1.5.70.
+Numbers were measured on 20 December 2026. Rain-Watch is 1.1.42. Weather Scanner is 1.5.70.
 
 ## How the work gets done
 
-**Changelogs.** Rain-Watch keeps a Keep a Changelog file, and the dashboard renders it. Forty-one releases landed between 9 November and 16 December 2026. Weather Scanner keeps `CHANGELOG.json` and shows the recent entries in What's New. One hundred eighteen entries, currently 1.5.70. Temp Logger, Nest Runtime, and the trading bot are not version-tagged. Their history is the commit log, and for the bot a large planning directory that is not part of the line counts in the table below.
+**Changelogs.** Rain-Watch keeps a Keep a Changelog file, and the dashboard renders it. Forty-three releases landed between 9 November and 18 December 2026. Weather Scanner keeps `CHANGELOG.json` and shows the recent entries in What's New. One hundred eighteen entries, currently 1.5.70. Temp Logger, Nest Runtime, and the trading bot are not version-tagged. Their history is the commit log, and for the bot a large planning directory that is not part of the line counts in the table below.
 
 **Tests.** Temp Logger's offline script does not touch the network (182 checks, all passing on 7 December 2026). Rain-Watch has 121 unittest methods. Weather Scanner has 420 test functions, written to run without the network. The trading bot has 1,896 Go tests and 2,039 Python tests, which is why test code outnumbers production code on that repository. Nest Runtime has no test suite.
 
-**Cadence.** Weather Scanner has been in small releases since late June 2026. Rain-Watch's tagged history is 41 releases from 9 November through 16 December 2026, now at 1.1.40. The trading bot's main branch has been still since 9 November 2026. Draft agent branches continued through 14 December 2026, and the newest one keeps paper trading on a single spot-based rule.
+**Cadence.** Weather Scanner has been in small releases since late June 2026. Rain-Watch's tagged history is 43 releases from 9 November through 18 December 2026, now at 1.1.42. The trading bot's main branch has been still since 9 November 2026. Draft agent branches continued through 15 December 2026, and the newest one keeps paper trading on a single spot-based rule.
 
 **Cursor and Grok Build.** The recent history is mostly agent work.
 
 - 139 branches are named `cursor/…` (124 of them on Weather Scanner).
 - All 136 pull requests across Rain-Watch, Weather Scanner, and the trading bot were opened from a `cursor/` branch, and each body carries a Cursor agent marker.
-- 1,243 of 1,977 commits include a `Co-authored-by` trailer. Most of those name a Claude model. Fifteen commits on the trading bot name Cursor directly. Temp Logger has no `cursor/` branches, but 12 of its 22 commits carry a Claude co-author trailer. Nest Runtime has neither agent branches nor co-author trailers.
+- 1,246 of 1,996 commits include a `Co-authored-by` trailer. Most of those name a Claude model. Fifteen commits on the trading bot name Cursor directly. Temp Logger has no `cursor/` branches, but 12 of its 22 commits carry a Claude co-author trailer. Nest Runtime has neither agent branches nor co-author trailers.
 
 **One Grok Bot per app.** benjamiam now runs a separate Grok Bot for Rain-Watch, for Weather Scanner, and for the Kalshi 15-minute bot. Each bot launches Grok Build cloud agents to make code changes. The same bot deploys that app to a Raspberry Pi and restarts the service there. Temp Logger is the earlier job: it still runs on a Pi on a timer, and it is not part of this per-app bot setup.
 
@@ -42,17 +42,17 @@ Rain-Watch, Weather Scanner, and the Kalshi 15-minute bot each have their own bo
 
 | | Temp Logger | Rain-Watch | Weather Scanner | Kalshi 15-minute bot | Nest Runtime | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Commits on main | 21 | 191 | 423 | 1,206 | 13 | 1,854 |
-| Commits, all branches | 22 | 192 | 529 | 1,221 | 13 | 1,977 |
+| Commits on main | 21 | 193 | 423 | 1,206 | 13 | 1,856 |
+| Commits, all branches | 22 | 194 | 545 | 1,222 | 13 | 1,996 |
 | First commit | 2026-06-27 | 2026-07-08 | 2026-06-27 | 2026-09-12 | 2026-06-29 | 2026-06-27 |
-| Latest commit on main | 2026-09-04 | 2026-12-16 | 2026-12-15 | 2026-11-09 | 2026-07-25 | — |
-| Latest commit, any branch | 2026-10-23 | 2026-12-16 | 2026-12-15 | 2026-12-14 | 2026-07-25 | 2026-12-16 |
+| Latest commit on main | 2026-09-04 | 2026-12-18 | 2026-12-15 | 2026-11-09 | 2026-07-25 | — |
+| Latest commit, any branch | 2026-10-23 | 2026-12-18 | 2026-12-19 | 2026-12-15 | 2026-07-25 | 2026-12-19 |
 | Tracked files | 37 | 81 | 114 | 1,019 | 24 | 1,275 |
-| Production code lines | 3,282 | 12,679 | 22,528 | 49,548 | 1,792 | 89,829 |
-| Test code lines | 582 | 2,696 | 6,636 | 79,175 | 0 | 89,089 |
+| Production code lines | 3,282 | 12,728 | 22,528 | 49,548 | 1,792 | 89,878 |
+| Test code lines | 582 | 2,716 | 6,636 | 79,175 | 0 | 89,109 |
 | Tests | 182 checks | 121 | 420 | 3,935 | 0 | — |
-| Version | none | 1.1.40 | 1.5.70 | none | none | — |
-| Changelog entries | — | 41 | 118 | — | — | — |
+| Version | none | 1.1.42 | 1.5.70 | none | none | — |
+| Changelog entries | — | 43 | 118 | — | — | — |
 | Pull requests | 0 | 2 | 122 | 12 | 0 | 136 |
 | `cursor/` branches | 0 | 3 | 124 | 12 | 0 | 139 |
 
@@ -103,8 +103,9 @@ A live dashboard for a fixed roster of 39 NWS/ASOS stations. Each station gets a
 
 **Features**
 
-- Cards are ordered by rain arriving soonest. Groups run Nearby, Likely, Raining, then Dry. Dry stations are compact chips.
+- Cards are ordered by rain arriving soonest. Groups run Nearby, Likely, Raining, then Dry. Rain likely is a dry station whose chance of rain today, from now until local midnight, is 30% or higher. Dry stations are compact chips.
 - Each card is map-first. A city badge, the rain percent, a status dot, and Pin sit on the map, leaving most of it clear, with a thin hourly sparkline underneath. Details show on hover or in the opened station.
+- The opened station fills the panel width. The hourly chart is taller, with readable 12px time labels. On a phone the map is a square that fills the drawer.
 - The top grid leads with pinned stations, then the soonest arrivals. Pin does not open the station.
 - Compare pins two to four stations as side-by-side radars. Only a pinned or visible radar animates.
 - Radar sits on a basemap (coastlines, water, state borders, major roads, and town labels), drawn once per station. Panels have rounded corners.
@@ -118,13 +119,13 @@ A live dashboard for a fixed roster of 39 NWS/ASOS stations. Each station gets a
 
 **Stack.** Python, FastAPI, and a no-build front end (HTML, CSS, and JavaScript). It is meant to run on a Raspberry Pi. `demo` mode never calls the radar feed and is what these pictures use. The LIVE badge in the screenshots is that demo feed.
 
-**Status.** Private and active. Version 1.1.40, dated 16 December 2026, is the build on the Pi. The changelog records 41 releases from 1.1.0 (9 November 2026) through 1.1.40. Main has 191 commits, from 8 July 2026. Two pull requests, both opened from `cursor/` branches by a Cursor agent: one merged, one still open. Three `cursor/` branches are still on the remote.
+**Status.** Private and active. Version 1.1.42, dated 18 December 2026, is the current main. Since 1.1.40 the opened station fills the panel, the hourly chart is taller with 12px time labels, and Rain likely uses a 30% chance of rain from now until local midnight. The changelog records 43 releases from 1.1.0 (9 November 2026) through 1.1.42. Main has 193 commits, from 8 July 2026. Two pull requests, both opened from `cursor/` branches by a Cursor agent: one merged, one still open. Three `cursor/` branches are still on the remote.
 
-**Code.** 12,679 production lines (Python 6,268, JavaScript 4,526, CSS 1,739, HTML 114, shell 32) and 2,696 test lines. 121 unittest methods in 14 files. 81 tracked files.
+**Code.** 12,728 production lines (Python 6,268, JavaScript 4,561, CSS 1,753, HTML 114, shell 32) and 2,716 test lines. 121 unittest methods in 14 files. 81 tracked files.
 
 ### Rain-Watch themes
 
-Skyclock in these shots is Midnight. The Cards view is 1.1.40: map-first tiles, corner badges, and a thin hourly strip, ordered by rain arriving soonest. Compare is Radar Ops with Chicago O'Hare, Dallas, and New York pinned. Full Screen shows the facts column and the full-width hourly band. The table shots are the expanded Dallas card, which still shows the Trace chip.
+Skyclock in these shots is Midnight. The Cards view is 1.1.42: map-first tiles on a basemap, corner badges, and a thin hourly strip, ordered by rain arriving soonest. Rain likely shows Newark, West Palm Beach, and Lexington, whose chance of rain from now until local midnight is at least 30%. Milwaukee, Phoenix, and San Diego stay Dry: their remaining chance today is under 30%, even where the 24-hour badge is higher. Compare is Radar Ops with Chicago O'Hare, Dallas, and New York pinned. The opened station and the expanded table card show the full-width map and the taller hourly chart. Full Screen shows the facts column and the full-width hourly band.
 
 <table>
 <tr><th>Theme</th><th>Desktop, 1440×900</th><th>Phone, 390×844</th></tr>
@@ -142,6 +143,8 @@ Skyclock in these shots is Midnight. The Cards view is 1.1.40: map-first tiles, 
 <tr><td>Compare</td><td><img src="screenshots/rain-watch/compare-desktop.png" alt="Rain-Watch Compare, three pinned radars, desktop" width="440"></td><td><img src="screenshots/rain-watch/phone-radars-mobile.png" alt="Rain-Watch phone radar grid" width="170"></td></tr>
 <tr><td>Full Screen</td><td><img src="screenshots/rain-watch/fullscreen-desktop.png" alt="Rain-Watch Full Screen with the hourly strip, desktop" width="440"></td><td><img src="screenshots/rain-watch/fullscreen-mobile.png" alt="Rain-Watch Full Screen on a phone" width="170"></td></tr>
 <tr><td>Table</td><td><img src="screenshots/rain-watch/table-desktop.png" alt="Rain-Watch expanded table card, desktop" width="440"></td><td><img src="screenshots/rain-watch/table-mobile.png" alt="Rain-Watch expanded table card on a phone" width="170"></td></tr>
+<tr><td>Opened station</td><td><img src="screenshots/rain-watch/opened-desktop.png" alt="Rain-Watch opened Dallas station, desktop" width="440"></td><td><img src="screenshots/rain-watch/opened-mobile.png" alt="Rain-Watch opened Dallas station on a phone" width="170"></td></tr>
+<tr><td>Rain likely</td><td><img src="screenshots/rain-watch/rain-likely-desktop.png" alt="Rain-Watch Rain likely group, desktop" width="440"></td><td><img src="screenshots/rain-watch/rain-likely-mobile.png" alt="Rain-Watch Rain likely group on a phone" width="170"></td></tr>
 </table>
 
 ## Weather Scanner
@@ -160,7 +163,7 @@ A temperature scanner for a fixed set of U.S. stations. It blends National Weath
 
 **Stack.** Python. The dashboard markup is generated by the same program. Optional vendor keys are not required: without them the process keeps the free sources and skips the market signals. These pictures were rendered from six synthetic stations (Dallas–Fort Worth, Chicago O'Hare, Miami, Denver, Seattle, and Central Park). They are not a live scan. The bias strip along the bottom is the page's built-in sample ticker.
 
-**Status.** Private and the most active of the five. Version 1.5.70, dated 15 December 2026, with 118 changelog entries. Since 1.5.66 the releases keep station names visible in the list, link four markets and drop O'Hare from that set, stop one slow fetch from stalling the scan, and publish each station as it finishes. The theme chrome is unchanged, so the pictures below are still the earlier synthetic shots. Main has 423 commits, from 27 June 2026, and the newest commit on any branch is 15 December 2026. 122 pull requests, every one opened from a `cursor/` branch by a Cursor agent: 120 merged, one still open, one closed without merging. 124 `cursor/` branches are still on the remote. The private repository name is `weather_scanner`.
+**Status.** Private and the most active of the five. Version 1.5.70, dated 15 December 2026, with 118 changelog entries. Since 1.5.66 the releases keep station names visible in the list, link four markets and drop O'Hare from that set, stop one slow fetch from stalling the scan, and publish each station as it finishes. Main has not moved since that release, so the pictures below are still the earlier synthetic shots. Main has 423 commits, from 27 June 2026. The newest commit on any branch is 19 December 2026. 122 pull requests, every one opened from a `cursor/` branch by a Cursor agent: 120 merged, one still open, one closed without merging. 124 `cursor/` branches are still on the remote. The private repository name is `weather_scanner`.
 
 **Code.** 22,528 production lines and 6,636 test lines, all Python. 420 test functions in 49 files. 114 tracked files, 20 of them planning notes excluded from the line count.
 
@@ -201,7 +204,7 @@ A trading bot for Kalshi's 15-minute up/down markets, written in Go. It watches 
 
 **Stack.** Go for the bot, the terminal UI, and the dashboard. Python for offline research scripts. SQLite for the trade record. YAML for configuration. No release tags.
 
-**Status.** Private. Main has 1,206 commits, from 12 September 2026 through 9 November 2026. Agent branches continued through 14 December 2026. Twelve pull requests, all from `cursor/` branches and all opened by a Cursor agent: one merged, eleven open, ten of those still drafts. The newest draft keeps paper trading on one spot-based rule and retires the older paper entry rules. That change is not on main, so the pictures below are unchanged. The bot is treated as paper research. These pictures are the project's own synthetic UI fixtures, not a live session. A note in the dashboard fixture that cited an account balance was removed before the screenshot. The prices in the terminal fixture are placeholders, and the banner says paper trading.
+**Status.** Private. Main has 1,206 commits, from 12 September 2026 through 9 November 2026. Agent branches continued through 15 December 2026. Twelve pull requests, all from `cursor/` branches and all opened by a Cursor agent: one merged, eleven open, ten of those still drafts. The newest draft keeps paper trading on one spot-based rule and retires the older paper entry rules. That change is not on main, so the pictures below are unchanged. The bot is treated as paper research. These pictures are the project's own synthetic UI fixtures, not a live session. A note in the dashboard fixture that cited an account balance was removed before the screenshot. The prices in the terminal fixture are placeholders, and the banner says paper trading.
 
 **Code.** 49,548 production lines (Go 28,328, Python 20,978, shell 141, YAML 59, SQL 42) and 79,175 test lines (Go 59,395, Python 19,501, plus 279 lines of HTML fixtures). 1,896 Go `Test` functions and 2,039 Python `test_` functions. 1,019 tracked files, 612 of them planning notes excluded from the line counts. Twelve `cursor/` branches.
 
